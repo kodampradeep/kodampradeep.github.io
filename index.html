@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pradeep Kodam, PhD</title>
+<meta name="description" content="Pradeep Kodam, PhD: mitochondrial biologist studying Alzheimer's and Huntington's disease. Postdoctoral Fellow, Hill Lab, University of Colorado Anschutz.">
+<meta property="og:title" content="Pradeep Kodam, PhD">
+<meta property="og:description" content="Mitochondrial biology, neurodegeneration and drug discovery.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm and confident: a scientist inviting you into his work
+   IDEA a confocal microscope image: glowing stained organelles on black
+   PICTURE full-bleed generated cell, then one large drawn scene per research story
+   COLOUR black #08070c, MitoTracker magenta #ff3d8b, GFP green #52f59a, DAPI blue #5b84ff
+   TYPE Fraunces 600 + Inter; LAYOUT full-bleed hero, alternating story bands, news strip, phone stacks */
+:root{color-scheme:dark;--bg:#08070c;--bg2:#120f19;--ink:#f3eef7;--mute:#b3a9be;--mag:#ff3d8b;--grn:#52f59a;--blu:#5b84ff;--line:#2a2433}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.06;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,52px)}
+a{color:inherit}
+.band{padding-block:clamp(64px,9vw,120px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:56ch;margin:14px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:9;padding-inline:max(5vw,16px);background:linear-gradient(#08070cee,#08070c00)}
+nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px;min-height:64px}
+.brand{font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:600;text-decoration:none}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mag);box-shadow:0 0 12px var(--mag);margin-right:8px}
+.links{display:flex;flex-wrap:wrap;gap:2px 22px;font-size:15px}
+.links a{text-decoration:none;color:var(--mute);padding:6px 0}
+.links a:hover,.links a:focus-visible{color:#fff}
+.hero{position:relative;min-height:min(100svh,900px);display:grid;align-items:center;padding:110px max(5vw,16px) 70px;isolation:isolate}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#08070ce6 0%,#08070c80 42%,#08070c00 68%),linear-gradient(0deg,#08070c 0%,#08070c00 25%)}
+.hi{font-size:clamp(18px,2vw,22px);color:var(--grn);margin:0 0 10px}
+.hero h1{font-size:clamp(52px,9vw,112px);max-width:8ch}
+.hero p.sub{font-size:clamp(20px,2.3vw,26px);font-family:Fraunces,Georgia,serif;max-width:24ch;margin:22px 0 0;color:#efe6f4;line-height:1.3}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid #fff6;color:#fff}
+.btn.solid{background:var(--mag);border-color:var(--mag);color:#1a0010}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid var(--grn);outline-offset:3px}
+.where{position:absolute;right:max(5vw,16px);bottom:40px;display:flex;align-items:center;gap:10px;font-size:14px;color:#e6dcec;background:#08070c99;border:1px solid #ffffff22;border-radius:999px;padding:8px 16px;backdrop-filter:blur(6px)}
+.where i{width:8px;height:8px;border-radius:50%;background:var(--grn);box-shadow:0 0 10px var(--grn)}
+@media(max-width:700px){.where{position:static;margin-top:28px;width:max-content;max-width:100%}.hero::after{background:linear-gradient(0deg,#08070c 15%,#08070cb3 60%,#08070c40 100%)}.hero{align-items:end}}
+</style>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><i></i>Pradeep Kodam</a>
+    <div class="links"><a href="#work">Research</a><a href="#news">News</a><a href="#awards">Awards</a><a href="#talks">Talks</a><a href="#papers">Publications</a><a href="#me">About</a><a href="#contact">Contact</a></div>
+  </div>
+</nav>
+<header class="hero" id="top">
+  <canvas id="heroCv" aria-hidden="true"></canvas>
+  <div class="wrap" style="width:100%">
+    <p class="hi">Hi, I'm</p>
+    <h1>Pradeep Kodam</h1>
+    <p class="sub">I keep the power plants of brain cells running, and look for molecules that repair them.</p>
+    <div class="cta"><a class="btn solid" href="#work">See what I've found</a><a class="btn" href="#contact">Say hello</a></div>
+    <div class="where"><i></i>Joining the Hill Lab, CU Anschutz · Jan 2027</div>
+  </div>
+</header>
+
+<style>
+.q{text-align:center}
+.q p{font-family:Fraunces,Georgia,serif;font-size:clamp(28px,4vw,48px);line-height:1.2;max-width:22ch;margin:0 auto;letter-spacing:-.01em;text-wrap:balance}
+.q em{font-style:normal;color:var(--mag)}
+.q small{display:block;margin-top:22px;color:var(--mute);font-size:16px}
+</style>
+<section class="band q">
+  <div class="wrap">
+    <p>Neurons never stop needing energy. In Alzheimer's and Huntington's disease, <em>their mitochondria give out first.</em></p>
+    <small>My question: what breaks, and can a small molecule fix it?</small>
+  </div>
+</section>
+
+<style>
+#work{background:var(--bg2);padding-bottom:0}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,90px);align-items:center;padding-block:clamp(40px,6vw,80px);border-top:1px solid var(--line)}
+.story:first-of-type{border-top:0}
+.story.flip .art{order:2}
+.art{aspect-ratio:4/3;border-radius:24px;background:radial-gradient(circle at 50% 45%,#1d1426,#050407 75%);overflow:hidden;position:relative}
+.art svg{width:100%;height:100%;display:block}
+.num{font-size:14px;color:var(--grn);font-weight:600}
+.story h3{font-size:clamp(30px,3.6vw,44px);margin-top:10px}
+.story p{color:#d9d0e0;margin:16px 0 0;max-width:42ch;font-size:18px}
+.paper{display:inline-flex;gap:8px;align-items:center;margin-top:22px;font-weight:600;font-size:15px;text-decoration:none;color:var(--mag);border-bottom:1.5px solid #ff3d8b66;padding-bottom:2px}
+.paper:hover,.paper:focus-visible{border-color:var(--mag);outline:none}
+@media(max-width:800px){.story{grid-template-columns:1fr}.story.flip .art{order:0}}
+@keyframes pulse{50%{opacity:.45}}
+.glow{animation:pulse 3s ease-in-out infinite}
+</style>
+<section class="band" id="work">
+  <div class="wrap">
+    <h2>What I've found</h2>
+    <p class="lede">Three discoveries from my PhD, each a step from disease to treatment.</p>
+
+    <article class="story">
+      <div class="art">
+        <svg viewBox="0 0 400 300" role="img" aria-label="Broken mitochondria on the left become a joined network on the right after the compound C-5">
+          <g stroke="#ff3d8b" stroke-width="9" stroke-linecap="round" fill="none" style="filter:drop-shadow(0 0 6px #ff3d8b)">
+            <path d="M40 80l18-6"/><path d="M80 110l12 10"/><path d="M45 150l20 2"/><path d="M95 175l6-16"/><path d="M50 215l16 8"/><path d="M100 230l18-4"/><path d="M120 95l4 14"/><path d="M130 140l-14 8"/>
+            <path d="M260 70c30 20 40 50 30 80s10 60 50 70"/><path d="M250 140c40-10 60 0 80-30s40-30 50-20"/><path d="M240 210c30-10 50 10 60 30"/><path d="M290 150c-10 30 0 50-20 70"/>
+          </g>
+          <g class="glow"><circle cx="190" cy="150" r="26" fill="#52f59a22" stroke="#52f59a" stroke-width="2"/><text x="190" y="156" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" font-weight="600" fill="#52f59a">C-5</text></g>
+          <path d="M150 150h10M220 150h12" stroke="#52f59a" stroke-width="2.5" stroke-linecap="round"/><path d="M226 144l8 6-8 6" fill="none" stroke="#52f59a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="85" y="280" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#b3a9be">broken apart</text>
+          <text x="300" y="280" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#b3a9be">joined again</text>
+        </svg>
+      </div>
+      <div>
+        <span class="num">01 · Huntington's disease</span>
+        <h3>A molecule that mends mitochondria</h3>
+        <p>I discovered C-5, a small molecule that rejoins broken mitochondria and protects cells from toxic huntingtin. It is now patent-filed.</p>
+        <a class="paper" href="https://doi.org/10.1039/D5MD00345H">RSC Medicinal Chemistry, 2025 →</a>
+      </div>
+    </article>
+
+    <article class="story flip">
+      <div class="art">
+        <svg viewBox="0 0 400 300" role="img" aria-label="A peroxisome connected to a mitochondrion through PEX11 beta, controlled by YY1">
+          <ellipse cx="250" cy="160" rx="120" ry="68" fill="#2b1027" stroke="#ff3d8b" stroke-width="5" style="filter:drop-shadow(0 0 8px #ff3d8b)"/>
+          <g stroke="#ff3d8b" stroke-width="4" fill="none" opacity=".8"><path d="M180 120v80M215 108v104M250 104v112M285 108v104M320 120v80"/></g>
+          <circle cx="95" cy="120" r="40" fill="#52f59a26" stroke="#52f59a" stroke-width="4" style="filter:drop-shadow(0 0 8px #52f59a)"/>
+          <g class="glow" stroke="#f3eef7" stroke-width="2" stroke-dasharray="4 6"><path d="M132 132l70 10"/><path d="M128 150l64 26"/></g>
+          <circle cx="80" cy="235" r="24" fill="#5b84ff33" stroke="#5b84ff" stroke-width="3"/>
+          <path d="M98 220l60-42" stroke="#5b84ff" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="95" y="125" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#52f59a">PEX11β</text>
+          <text x="80" y="240" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#9fb6ff">YY1</text>
+          <text x="250" y="258" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#b3a9be">Complex II</text>
+        </svg>
+      </div>
+      <div>
+        <span class="num">02 · Alzheimer's and Huntington's</span>
+        <h3>Two organelles, one conversation</h3>
+        <p>I found how peroxisomes talk to mitochondria to keep their energy machinery intact. Restoring that link brought back movement and memory in mice.</p>
+        <a class="paper" href="https://doi.org/10.1186/s12964-026-03270-8">Cell Communication and Signaling, 2026 →</a>
+      </div>
+    </article>
+
+    <article class="story">
+      <div class="art">
+        <svg viewBox="0 0 400 300" role="img" aria-label="A network of genes with one highlighted hub">
+          <g stroke="#5b84ff" stroke-width="1.5" opacity=".6" id="edges"></g>
+          <g id="nodes"></g>
+        </svg>
+      </div>
+      <div>
+        <span class="num">03 · Alzheimer's disease</span>
+        <h3>Finding the signal in thousands of genes</h3>
+        <p>By combining gene, protein and metabolite data from patients, I traced a vitamin B-linked energy failure shared by two brain diseases.</p>
+        <a class="paper" href="https://doi.org/10.1038/s41598-023-30892-6">Scientific Reports, 2023 →</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+.ex{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:34px}
+.ex svg{width:100%;height:auto;display:block}
+.ex .part{transition:opacity .3s,filter .3s;cursor:pointer}
+.ex.focus .part{opacity:.28}
+.ex.focus .part.on{opacity:1;filter:drop-shadow(0 0 10px #ffffffaa)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tabs button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible{outline:3px solid var(--grn);outline-offset:2px}
+.info{margin-top:20px;border-left:3px solid var(--mag);padding:4px 0 4px 20px;min-height:150px}
+.info h3{font-size:28px}
+.info p{color:#d9d0e0;margin:10px 0 0}
+@media(max-width:800px){.ex{grid-template-columns:1fr}}
+</style>
+<section class="band" id="inside">
+  <div class="wrap">
+    <h2>Take a look inside</h2>
+    <p class="lede">Tap a part of the mitochondrion to see what it does.</p>
+    <div class="ex" id="ex">
+      <svg viewBox="0 0 640 380" role="img" aria-label="Interactive diagram of a mitochondrion">
+        <defs>
+          <clipPath id="cI"><ellipse cx="320" cy="190" rx="246" ry="118"/></clipPath>
+          <radialGradient id="gM" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#3a1630"/><stop offset="1" stop-color="#1a0b18"/></radialGradient>
+          <g id="fin"><rect x="-13" y="0" width="26" height="150" rx="13" fill="#2a0f22" stroke="#ff3d8b" stroke-width="3"/></g>
+        </defs>
+        <g class="part" data-p="outer"><ellipse cx="320" cy="190" rx="272" ry="142" fill="#2b1027" stroke="#ff7fb1" stroke-width="5"/></g>
+        <g class="part" data-p="matrix"><ellipse cx="320" cy="190" rx="246" ry="118" fill="url(#gM)"/></g>
+        <g class="part" data-p="inner" clip-path="url(#cI)">
+          <ellipse cx="320" cy="190" rx="246" ry="118" fill="none" stroke="#ff3d8b" stroke-width="6"/>
+          <use href="#fin" x="128" y="57"/><use href="#fin" x="224" y="57"/><use href="#fin" x="320" y="57"/><use href="#fin" x="416" y="57"/><use href="#fin" x="512" y="57"/>
+          <use href="#fin" x="176" y="175"/><use href="#fin" x="272" y="175"/><use href="#fin" x="368" y="175"/><use href="#fin" x="464" y="175"/>
+        </g>
+        <g class="part" data-p="dna" fill="none" stroke="#5b84ff" stroke-width="4">
+          <circle cx="250" cy="250" r="14"/><circle cx="398" cy="130" r="12"/><circle cx="470" cy="250" r="11"/><circle cx="150" cy="150" r="10"/>
+        </g>
+        <g class="part" data-p="ros" fill="#52f59a">
+          <circle cx="128" cy="210" r="7"/><circle cx="224" cy="210" r="7"/><circle cx="320" cy="210" r="7"/><circle cx="416" cy="210" r="7"/><circle cx="512" cy="210" r="7"/>
+          <circle cx="176" cy="172" r="7"/><circle cx="272" cy="172" r="7"/><circle cx="368" cy="172" r="7"/><circle cx="464" cy="172" r="7"/>
+        </g>
+      </svg>
+      <div>
+        <div class="tabs" id="tabs"></div>
+        <div class="info" id="info" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#news{background:var(--bg2)}
+.nhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.arrows button:hover,.arrows button:focus-visible{border-color:var(--ink);outline:none}
+.feed{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 14px;margin-top:30px;scrollbar-width:thin}
+.feed article{flex:0 0 min(80vw,300px);scroll-snap-align:start;border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
+.feed time{font-size:14px;color:var(--mute)}
+.feed .tag{align-self:flex-start;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
+.feed h3{font-size:22px;line-height:1.15}
+.feed p{margin:0;color:var(--mute);font-size:15px}
+.t1{background:#ff3d8b22;color:#ff8ab8}.t2{background:#52f59a1f;color:var(--grn)}.t3{background:#5b84ff26;color:#9fb6ff}
+</style>
+<section class="band" id="news">
+  <div class="wrap">
+    <div class="nhead"><div><h2>News</h2><p class="lede">Highlights from my <a href="https://www.linkedin.com/in/kodam-pradeep-5ba17a191">LinkedIn</a>.</p></div><div class="arrows"><button id="prev" aria-label="Previous news">←</button><button id="next" aria-label="Next news">→</button></div></div>
+    <div class="feed" id="feed" tabindex="0" aria-label="News items"></div>
+  </div>
+</section>
+
+<style>
+.medals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.medal{position:relative;border-radius:22px;padding:28px 24px;background:radial-gradient(circle at 85% 0%,#ff3d8b33,transparent 60%),var(--bg2);border:1px solid var(--line);overflow:hidden}
+.medal:nth-child(2){background:radial-gradient(circle at 85% 0%,#52f59a2e,transparent 60%),var(--bg2)}
+.medal:nth-child(3){background:radial-gradient(circle at 85% 0%,#5b84ff38,transparent 60%),var(--bg2)}
+.medal b{display:block;font-family:Fraunces,Georgia,serif;font-size:clamp(38px,4.6vw,56px);line-height:1;color:var(--ink)}
+.medal h3{font-size:22px;margin-top:14px}
+.medal p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin-top:26px}
+.more div{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:10px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.more span{color:var(--grn);font-weight:600}
+.more small{display:block;color:var(--mute);font-size:14px}
+@media(max-width:900px){.medals,.more{grid-template-columns:1fr}}
+</style>
+<section class="band" id="awards">
+  <div class="wrap">
+    <h2>Recognition</h2>
+    <div class="medals">
+      <div class="medal"><b>2024</b><h3>Young Scientist Award</h3><p>ORAH National Conference on Omics in Redefining Healthcare, Kerala</p></div>
+      <div class="medal"><b>AIR 56</b><h3>CSIR JRF-NET, 2019</h3><p>All India Rank 56. Funded my PhD as JRF, then SRF.</p></div>
+      <div class="medal"><b>2 grants</b><h3>International travel, 2025</h3><p>DBT-CTEP and BITS Pilani, to present in Niigata, Japan</p></div>
+    </div>
+    <div class="more" id="more"></div>
+  </div>
+</section>
+
+<style>
+#talks{background:var(--bg2)}
+.stage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px}
+.talk{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.talk .role{align-self:flex-start;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:#ff3d8b22;color:#ff8ab8}
+.talk h3{font-size:20px;line-height:1.2}
+.talk p{margin:0;color:var(--mute);font-size:14.5px}
+.talk time{margin-top:auto;font-size:14px;color:var(--grn)}
+.sub2{font-family:Fraunces,Georgia,serif;font-size:24px;margin:44px 0 14px}
+.cloud{display:flex;flex-wrap:wrap;gap:8px}
+.cloud span{font-size:14.5px;padding:8px 14px;border-radius:999px;background:#ffffff0d;border:1px solid var(--line)}
+.cloud span small{color:var(--mute);font-size:13px;margin-left:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:1000px){.stage{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.stage,.two{grid-template-columns:1fr}}
+</style>
+<section class="band" id="talks">
+  <div class="wrap">
+    <h2>Talks and conferences</h2>
+    <p class="lede">Where I've shared my work.</p>
+    <div class="stage" id="stage"></div>
+    <h3 class="sub2">Also took part in</h3>
+    <div class="cloud" id="attended"></div>
+    <div class="two">
+      <div><h3 class="sub2">Workshops and training</h3><div class="cloud" id="ws"></div></div>
+      <div><h3 class="sub2">Member of</h3><div class="cloud" id="mem"></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.pubs{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(24px,5vw,64px);margin-top:30px;align-items:start}
+.plist{list-style:none;margin:0;padding:0}
+.plist li{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.plist li:first-child{padding-top:0}
+.plist .y{font-family:Fraunces,Georgia,serif;font-size:20px;color:var(--grn)}
+.plist a,.plist strong{display:block;font-weight:600;text-decoration:none;line-height:1.4}
+.plist a:hover,.plist a:focus-visible{color:var(--mag);outline:none}
+.plist small{display:block;margin-top:4px;color:var(--mute);font-size:14.5px}
+.plist em{font-style:normal;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:#ff3d8b22;color:#ff8ab8;margin-left:6px;white-space:nowrap}
+.patent{border-radius:22px;padding:26px;border:1px solid #52f59a55;background:radial-gradient(circle at 100% 0%,#52f59a26,transparent 60%),var(--bg2)}
+.patent b{font-size:13px;color:var(--grn);font-weight:600}
+.patent h3{font-size:24px;margin:8px 0}
+.patent p{margin:0;color:var(--mute);font-size:15px}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+@media(max-width:800px){.pubs{grid-template-columns:1fr}}
+</style>
+<section class="band" id="papers">
+  <div class="wrap">
+    <h2>Publications</h2>
+    <div class="pubs">
+      <div><ul class="plist" id="plist"></ul><p class="note"># equal first authors</p></div>
+      <div class="patent"><b>Patent application filed</b><h3>C-5 series</h3><p>Small molecules that restore mitochondria and block mutant huntingtin aggregation.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#kit{background:var(--bg2)}
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 36px;margin-top:32px}
+.kit h3{font-size:20px;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.kit h3 i{width:10px;height:10px;border-radius:50%;flex:none}
+@media(max-width:900px){.kit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.kit{grid-template-columns:1fr}}
+</style>
+<section class="band" id="kit">
+  <div class="wrap">
+    <h2>Toolkit</h2>
+    <p class="lede">From cells and yeast to mice and big data.</p>
+    <div class="kit" id="kitg"></div>
+  </div>
+</section>
+
+<style>
+.me .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,90px);align-items:center}
+.photo{aspect-ratio:4/5;border-radius:28px;background:radial-gradient(circle at 50% 38%,#ff3d8b55,#5b84ff33 45%,#120f19 75%);display:grid;place-items:center;border:1px solid var(--line);position:relative}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:inherit;z-index:1}
+.photo span{font-family:Fraunces,Georgia,serif;font-size:clamp(70px,10vw,120px);color:#ffffffcc}
+.photo small{position:absolute;bottom:16px;font-size:13px;color:var(--mute)}
+.me p.body{color:#d9d0e0;font-size:18px;max-width:46ch;margin:18px 0 0}
+.bits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.bits div{border-top:2px solid var(--mag);padding-top:12px;font-size:15px;color:var(--mute)}
+.bits b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.bits div:nth-child(2){border-color:var(--grn)}.bits div:nth-child(3){border-color:var(--blu)}
+@media(max-width:800px){.me .wrap{grid-template-columns:1fr}.photo{max-width:340px}.bits{grid-template-columns:1fr}}
+</style>
+<section class="band me" id="me">
+  <div class="wrap">
+    <div class="photo"><img src="assets/photo.jpg" alt="Pradeep Kodam" onerror="this.remove()"><span>PK</span><small>Add assets/photo.jpg</small></div>
+    <div>
+      <h2>Beyond the bench</h2>
+      <p class="body">I trained in biosciences at SSSIHL, then joined BITS Pilani in 2020 as one of the first PhD students of the new Maity Lab, helping build it from scratch during the pandemic. I've also worked in industry, building exosome assays at BioVaram. Next stop: Colorado.</p>
+      <div class="bits">
+        <div><b>Mentor</b>Taught and guided students at BITS Pilani for six years.</div>
+        <div><b>Musician</b>Played clarinet in the SSSIHL brass band.</div>
+        <div><b>Volunteer</b>Youth coordinator, Sri Sathya Sai Seva Organisation.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{position:relative;isolation:isolate;text-align:center}
+.contact canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.55}
+.contact::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,#08070ccc 30%,#08070c44 80%)}
+.contact h2{font-size:clamp(40px,6vw,72px)}
+.contact .lede{margin-inline:auto;color:#ddd3e4}
+.mail{display:inline-block;margin-top:30px;font-family:Fraunces,Georgia,serif;font-size:clamp(22px,3.4vw,38px);text-decoration:none;border-bottom:2px solid var(--mag);overflow-wrap:anywhere}
+.mail:hover,.mail:focus-visible{color:var(--mag);outline:none}
+footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+</style>
+<section class="band contact" id="contact">
+  <canvas id="footCv" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h2>Let's talk</h2>
+    <p class="lede">Collaborations, talks, or a role in research, pharma or biotech. I'd love to hear from you.</p>
+    <a class="mail" href="mailto:kodampradeep22@gmail.com">kodampradeep22@gmail.com</a>
+    <div class="cta" style="justify-content:center"><a class="btn" href="https://www.linkedin.com/in/kodam-pradeep-5ba17a191">LinkedIn</a></div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© <span id="yr"></span> Pradeep Kodam</span><span>Hill Lab · Skaggs School of Pharmacy · CU Anschutz, Aurora, Colorado</span></div></footer>
+
+<script>
+{
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function paint(cv,seed){
+    const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;
+    const d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;
+    const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);
+    let s=seed;const r=()=>(s=s*16807%2147483647)/2147483647;
+    g.fillStyle='#000';g.fillRect(0,0,W,H);
+    const cx=W*(W<700?.5:.7),cy=H*(W<700?.3:.48),R=Math.min(W,H)*.15;
+    const nuc=g.createRadialGradient(cx,cy,R*.1,cx,cy,R);nuc.addColorStop(0,'#5b84ffcc');nuc.addColorStop(.8,'#3a5bd855');nuc.addColorStop(1,'#3a5bd800');
+    g.fillStyle=nuc;g.beginPath();g.ellipse(cx,cy,R*1.15,R,.3,0,7);g.fill();
+    const n=Math.round(W*H/2600);
+    g.lineCap='round';g.shadowColor='#ff3d8b';g.shadowBlur=10;
+    for(let i=0;i<n;i++){
+      const a=r()*6.283,dist=R*1.25+Math.pow(r(),.8)*Math.max(W,H)*.55;
+      let x=cx+Math.cos(a)*dist,y=cy+Math.sin(a)*dist*.8,h=a+1.57+(r()-.5);
+      g.strokeStyle=`hsla(${330+r()*20},100%,${55+r()*20}%,${.55+r()*.45})`;g.lineWidth=2.5+r()*2.5;
+      g.beginPath();g.moveTo(x,y);const k=18*(.5+r());
+      for(let j=0;j<k;j++){h+=(r()-.5)*.7;x+=Math.cos(h)*7;y+=Math.sin(h)*7;g.lineTo(x,y)}g.stroke();
+    }
+    g.shadowColor='#52f59a';g.fillStyle='#52f59a';
+    for(let i=0;i<18;i++){const a=r()*6.283,dd=R*1.3+r()*R*2.2;g.beginPath();g.arc(cx+Math.cos(a)*dd,cy+Math.sin(a)*dd*.8,2+r()*4,0,7);g.fill()}
+    g.shadowBlur=0;
+  }
+  const hero=document.getElementById('heroCv'),foot=document.getElementById('footCv');
+  const roCv=new ResizeObserver(()=>{paint(hero,20251);paint(foot,777)});roCv.observe(hero);roCv.observe(foot);
+
+  /* gene network art */
+  let s=42;const r=()=>(s=s*16807%2147483647)/2147483647;
+  const pts=Array.from({length:26},()=>({x:40+r()*320,y:30+r()*240}));
+  const hub={x:200,y:150};
+  let e='';pts.forEach((p,i)=>{if(i%2===0)e+=`<path d="M${hub.x} ${hub.y}L${p.x.toFixed(0)} ${p.y.toFixed(0)}"/>`;const q=pts[(i+3)%pts.length];e+=`<path d="M${p.x.toFixed(0)} ${p.y.toFixed(0)}L${q.x.toFixed(0)} ${q.y.toFixed(0)}" opacity=".5"/>`});
+  document.getElementById('edges').innerHTML=e;
+  document.getElementById('nodes').innerHTML=pts.map((p,i)=>`<circle cx="${p.x.toFixed(0)}" cy="${p.y.toFixed(0)}" r="${4+(i%4)*2}" fill="${i%5===0?'#ff3d8b':'#5b84ff'}" opacity=".9"/>`).join('')+
+    `<g class="glow"><circle cx="200" cy="150" r="30" fill="#52f59a22" stroke="#52f59a" stroke-width="2.5" style="filter:drop-shadow(0 0 8px #52f59a)"/></g><text x="200" y="155" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#52f59a">Vit B</text>`;
+
+  /* explorer */
+  const parts=[
+    {p:'outer',n:'Outer membrane',d:'The skin of the mitochondrion. Proteins here let mitochondria join and split, which my compound C-5 helps rebalance.'},
+    {p:'inner',n:'Inner membrane',d:'Folded into cristae that hold the energy machinery, including Complex II, which I study.'},
+    {p:'ros',n:'Energy and ROS',d:'Here the cell makes its fuel. Damaged mitochondria leak reactive oxygen species instead.'},
+    {p:'matrix',n:'Matrix',d:'The inner space where fuel is broken down. Cells build new mitochondria when signals like PGC1α call for them.'},
+    {p:'dna',n:'Mitochondrial DNA',d:'Mitochondria carry their own small genome, a trace of their bacterial past.'}
+  ];
+  const ex=document.getElementById('ex'),tabs=document.getElementById('tabs'),info=document.getElementById('info');
+  tabs.innerHTML=parts.map(x=>`<button type="button" data-p="${x.p}" aria-pressed="false">${esc(x.n)}</button>`).join('');
+  function show(p){const x=parts.find(q=>q.p===p);
+    tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));
+    ex.classList.add('focus');ex.querySelectorAll('.part').forEach(g=>g.classList.toggle('on',g.dataset.p===p));
+    info.innerHTML=`<h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>`;}
+  tabs.addEventListener('click',e2=>{const b=e2.target.closest('button');if(b)show(b.dataset.p)});
+  ex.querySelectorAll('.part').forEach(g=>g.addEventListener('click',()=>show(g.dataset.p)));
+  show('outer');
+
+  /* news */
+  const news=[
+    {d:'Jan 2027',t:'t2',k:'New role',h:'Starting as a Postdoctoral Fellow in the Hill Lab at CU Anschutz',p:'Studying how mitochondrial complexes are organised in health and disease.'},
+    {d:'Nov 2026',t:'t3',k:'Conference',h:'Recent Advances in Drug Discovery and Development',p:'At the FABA meeting I met drug-discovery leaders, including Pfizer’s head of preclinical and translational sciences, who gave advice on my postdoc plans.'},
+    {d:'2026',t:'t1',k:'Paper',h:'Our PEX11β paper is out in Cell Communication and Signaling',p:'The Maity Lab’s first major paper, accepted after nearly a year of peer review.'},
+    {d:'2026',t:'t3',k:'Milestone',h:'Defended my PhD at BITS Pilani',p:'Viva-voce completed under the guidance of Prof. Shuvadeep Maity.'},
+    {d:'2026',t:'t3',k:'Industry',h:'Built exosome screening assays at BioVaram, Hyderabad',p:'Peptide–EV screening with nano-flow cytometry and NTA.'},
+    {d:'Aug 2025',t:'t2',k:'Talk',h:'Synapsis and Travel Grant Talks at BITS Pilani',p:'Shared my Japan experience and research with the department.'},
+    {d:'Aug 2025',t:'t3',k:'Summit',h:'APAC Biodesign Innovation Summit, Hyderabad',p:'Engineers, doctors and scientists on taking health innovations to global markets.'},
+    {d:'Jul 2025',t:'t2',k:'Oral talk',h:'Spoke at Neuroscience 2025 in Niigata, Japan',p:'“New small molecule derivatives improve survivability in Huntington’s disease model via improving mitochondrial fusion”, supported by DBT-CTEP and BITS Pilani travel grants.'},
+    {d:'2025',t:'t1',k:'Paper',h:'C-5 compound paper published in RSC Medicinal Chemistry',p:'A small molecule that restores mitochondrial fusion in Huntington’s models.'},
+    {d:'Aug 2024',t:'t2',k:'Award',h:'Young Scientist Award at ORAH-2024',p:'National omics conference at Jubilee Mission Medical College, Thrissur, Kerala.'}
+  ];
+  const feed=document.getElementById('feed');
+  feed.innerHTML=news.map(n=>`<article><time>${esc(n.d)}</time><span class="tag ${n.t}">${esc(n.k)}</span><h3>${esc(n.h)}</h3><p>${esc(n.p)}</p></article>`).join('');
+  const step=dir=>{const f=feed.querySelector('article');feed.scrollBy({left:dir*(f.offsetWidth+18),behavior:calm?'auto':'smooth'})};
+  document.getElementById('prev').onclick=()=>step(-1);document.getElementById('next').onclick=()=>step(1);
+  feed.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight')step(1);if(ev.key==='ArrowLeft')step(-1)});
+
+  /* awards */
+  const more=[
+    ['2025','International Travel Grant','DBT-CTEP, Government of India'],
+    ['2025','International Travel Grant','BITS Pilani, Hyderabad'],
+    ['2024','Cleared TSSET','Telangana State Eligibility Test'],
+    ['2023','Travel Grant, poster','Proteomics Society, India'],
+    ['2019','GATE Life Sciences, AIR 2307','IIT / Government of India'],
+    ['2019','Cleared APSET','Andhra Pradesh State Eligibility Test'],
+    ['2018','Best Poster Award','National Science Day, SSSIHL']
+  ];
+  document.getElementById('more').innerHTML=more.map(a=>`<div><span>${esc(a[0])}</span><p style="margin:0">${esc(a[1])}<small>${esc(a[2])}</small></p></div>`).join('');
+
+  /* talks */
+  const stage=[
+    {r:'Oral talk',h:'Neuroscience 2025, Japan Neuroscience Society',p:'“New small molecule derivatives improve survivability in Huntington’s disease model via improving mitochondrial fusion” · Niigata, Japan',d:'Jul 24–27, 2025'},
+    {r:'Invited talks',h:'Synapsis and Travel Grant Talks, Dept. of Biological Sciences',p:'BITS Pilani, Hyderabad',d:'Aug 12, 2025'},
+    {r:'Presenter · Award',h:'ORAH National Conference on Omics',p:'Jubilee Mission Medical College, Thrissur · Young Scientist Award',d:'Aug 23–24, 2024'},
+    {r:'Poster · Grant',h:'15th Annual Meeting, Proteomics Society India',p:'International Conference on Integrated Proteomics',d:'Nov 20–22, 2023'}
+  ];
+  document.getElementById('stage').innerHTML=stage.map(t=>`<div class="talk"><span class="role">${esc(t.r)}</span><h3>${esc(t.h)}</h3><p>${esc(t.p)}</p><time>${esc(t.d)}</time></div>`).join('');
+  const att=[['Recent Advances in Drug Discovery and Development, FABA','2026'],['APAC Biodesign Innovation Summit','2025'],['BIO2K25, BITS Pilani','2025'],['BioAsia 2025, Hyderabad','2025'],['SNCI 38th Annual Meeting','2024'],['SYNAPSE Symposium','2019'],['SIGMA Symposium','2018'],['FABRICS Symposium','2017']];
+  document.getElementById('attended').innerHTML=att.map(a=>`<span>${esc(a[0])}<small>${esc(a[1])}</small></span>`).join('');
+  document.getElementById('ws').innerHTML=[['EMBO Workshop: post-transcriptional regulation in ageing','2024'],['C-CAMP hands-on metabolomics','2023']].map(a=>`<span>${esc(a[0])}<small>${esc(a[1])}</small></span>`).join('');
+  document.getElementById('mem').innerHTML=['Proteomics Society, India','Society for Neurochemistry, India','Japan Neuroscience Society'].map(a=>`<span>${esc(a)}</span>`).join('');
+
+  /* publications */
+  const pubs=[
+    {y:'2026',t:'PEX11β-mediated improvement of mitochondrial dysfunction restores behavioral defect and cellular viability in neuropathological conditions',j:'Kumar V#, Kodam P#, Kunja C, Balasubramanyam SN, Komal P, Sanyal A, Maity S · Cell Communication and Signaling',u:'https://doi.org/10.1186/s12964-026-03270-8',f:1},
+    {y:'2026',t:'The CYP27A1–VDR feedback rheostat controls mitochondrial protein homeostasis and rescues cognitive impairment in Huntington’s disease',j:'Kumar V, Kodam P, et al. · bioRxiv preprint'},
+    {y:'2025',t:'Novel small molecule derivatives improve survivability in the cellular model of Huntington’s disease via improving mitochondrial fusion',j:'Kodam P, Kumar V, Pattanayak P, Vitta P, Chatterjee T, Maity S · RSC Medicinal Chemistry',u:'https://doi.org/10.1039/D5MD00345H',f:1},
+    {y:'2025',t:'ER stress sensors at the ER–mitochondrial interface, controlling mitochondrial health in neurodegenerative diseases',j:'Kunja C, Kumar V, Kodam P, Devi GC, Maity S · Frontiers in Neuroscience',u:'https://doi.org/10.3389/fnins.2025.1665272'},
+    {y:'2024',t:'Targeting protein interaction networks in mitochondrial dynamics for neurodegenerative diseases',j:'Kumar V, Kodam P, Maity S · Journal of Proteins and Proteomics',u:'https://doi.org/10.1007/s42485-024-00155-7'},
+    {y:'2023',t:'Integrated multi-omics analysis of Alzheimer’s disease shows molecular signatures associated with disease progression and potential therapeutic targets',j:'Kodam P, Swaroop RS, Pradhan SS, Sivaramakrishnan V, Vadrevu R · Scientific Reports',u:'https://doi.org/10.1038/s41598-023-30892-6',f:1}
+  ];
+  document.getElementById('plist').innerHTML=pubs.map(p=>`<li><span class="y">${esc(p.y)}</span><div>${p.u?`<a href="${esc(p.u)}">${esc(p.t)}</a>`:`<strong>${esc(p.t)}</strong>`}<small>${esc(p.j)}${p.f?'<em>First author</em>':''}</small></div></li>`).join('');
+
+  /* toolkit */
+  const kit=[
+    {t:'Mitochondrial biology',c:'#ff3d8b',k:['Fusion and fission','Morphology analysis','OXPHOS assays','MitoSOX ROS','Organelle crosstalk']},
+    {t:'Cells and molecules',c:'#52f59a',k:['Neuronal cell culture','Cloning','qRT-PCR','ChIP-qPCR','Western blot','Confocal imaging','Flow cytometry']},
+    {t:'Animal and yeast models',c:'#5b84ff',k:['HD and AD mouse models','Morris water maze','Rotarod','Passive avoidance','Yeast genetics','Lifespan assays']},
+    {t:'Drug discovery',c:'#ff3d8b',k:['Small-molecule screening','AutoDock Vina','Schrödinger Glide','MD simulations']},
+    {t:'Biophysics',c:'#52f59a',k:['Protein purification','Aggregation assays','Circular dichroism','Fluorescence spectroscopy','DLS']},
+    {t:'Omics and exosomes',c:'#5b84ff',k:['Multi-omics integration','R / GEO2R','Cytoscape','Exosome isolation','NTA','Nano-flow cytometry']}
+  ];
+  document.getElementById('kitg').innerHTML=kit.map(g=>`<div><h3><i style="background:${g.c};box-shadow:0 0 10px ${g.c}"></i>${esc(g.t)}</h3><div class="cloud">${g.k.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
