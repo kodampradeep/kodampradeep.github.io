@@ -6,8 +6,8 @@ This is a one-page personal website that is ready for GitHub Pages. You don't ne
 
 ```
 index.html          the whole website: text, design and code
-assets/favicon.svg  the small mitochondrion icon in the browser tab
-assets/photo.jpg    (you add this) your photo for the "Beyond the bench" section
+favicon.svg         the small mitochondrion icon in the browser tab
+photo.jpg            your photo for the "Beyond the bench" section
 .nojekyll           tells GitHub to serve the files as they are
 ```
 

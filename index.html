@@ -15,9 +15,9 @@
 /* VOICE warm and confident: a scientist inviting you into his work
    IDEA a confocal microscope image: glowing stained organelles on black
    PICTURE full-bleed generated cell, then one large drawn scene per research story
-   COLOUR black #08070c, MitoTracker magenta #ff3d8b, GFP green #52f59a, DAPI blue #5b84ff
+   COLOUR warm white #f8f6f3, MitoTracker red #c8161d, green #0f7a52, DAPI blue #2a56c6
    TYPE Fraunces 600 + Inter; LAYOUT full-bleed hero, alternating story bands, news strip, phone stacks */
-:root{color-scheme:dark;--bg:#08070c;--bg2:#120f19;--ink:#f3eef7;--mute:#b3a9be;--mag:#ff3d8b;--grn:#52f59a;--blu:#5b84ff;--line:#2a2433}
+:root{color-scheme:light;--bg:#f8f6f3;--bg2:#efebe6;--ink:#1c1517;--mute:#675c5f;--mag:#c8161d;--grn:#0f7a52;--blu:#2a56c6;--line:#e2dad3}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -33,55 +33,93 @@ a{color:inherit}
 <body>
 
 <style>
-nav{position:fixed;inset:0 0 auto;z-index:9;padding-inline:max(5vw,16px);background:linear-gradient(#08070cee,#08070c00)}
-nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px;min-height:64px}
-.brand{font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:600;text-decoration:none}
-.brand i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mag);box-shadow:0 0 12px var(--mag);margin-right:8px}
-.links{display:flex;flex-wrap:wrap;gap:2px 22px;font-size:15px}
-.links a{text-decoration:none;color:var(--mute);padding:6px 0}
-.links a:hover,.links a:focus-visible{color:#fff}
-.hero{position:relative;min-height:min(100svh,900px);display:grid;align-items:center;padding:110px max(5vw,16px) 70px;isolation:isolate}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#08070ce6 0%,#08070c80 42%,#08070c00 68%),linear-gradient(0deg,#08070c 0%,#08070c00 25%)}
-.hi{font-size:clamp(18px,2vw,22px);color:var(--grn);margin:0 0 10px}
-.hero h1{font-size:clamp(52px,9vw,112px);max-width:8ch}
-.hero p.sub{font-size:clamp(20px,2.3vw,26px);font-family:Fraunces,Georgia,serif;max-width:24ch;margin:22px 0 0;color:#efe6f4;line-height:1.3}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid #fff6;color:#fff}
-.btn.solid{background:var(--mag);border-color:var(--mag);color:#1a0010}
-.btn:hover{transform:translateY(-1px)}
-.btn:focus-visible{outline:3px solid var(--grn);outline-offset:3px}
-.where{position:absolute;right:max(5vw,16px);bottom:40px;display:flex;align-items:center;gap:10px;font-size:14px;color:#e6dcec;background:#08070c99;border:1px solid #ffffff22;border-radius:999px;padding:8px 16px;backdrop-filter:blur(6px)}
-.where i{width:8px;height:8px;border-radius:50%;background:var(--grn);box-shadow:0 0 10px var(--grn)}
-@media(max-width:700px){.where{position:static;margin-top:28px;width:max-content;max-width:100%}.hero::after{background:linear-gradient(0deg,#08070c 15%,#08070cb3 60%,#08070c40 100%)}.hero{align-items:end}}
+nav{position:absolute;inset:0 0 auto;z-index:9;padding:18px max(5vw,16px) 0;transition:background .25s}
+nav.stuck{position:fixed;padding-top:0;background:#2b2b2e;box-shadow:0 2px 12px #0003}
+nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;min-height:56px}
+.brand{font-family:Fraunces,Georgia,serif;font-size:21px;font-weight:600;text-decoration:none;color:#fff}
+.brand i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#7fe3ff;box-shadow:0 0 12px #7fe3ff;margin-right:8px}
+.links{display:flex;flex-wrap:wrap;gap:4px 6px;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.links a{text-decoration:none;color:#fff;padding:9px 14px;border:1.5px solid transparent}
+.links a:hover,.links a:focus-visible,.links a.on{border-color:#ffffffd9;outline:none}
+.hero{position:relative;min-height:min(78svh,640px);display:grid;place-items:center;text-align:center;padding:120px max(5vw,16px) 70px;isolation:isolate;color:#fff;background:#06122a;overflow:hidden}
+.hero .bg{position:absolute;inset:0;z-index:-3;background:url(hero-bg.jpg) center/cover no-repeat;animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1) translate(0,0)}to{transform:scale(1.14) translate(-3%,-2%)}}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,#06122a66 0%,#06122a33 45%,#000000 120%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero h1{font-family:Inter,system-ui,sans-serif;font-weight:300;font-size:clamp(44px,7vw,92px);letter-spacing:-.01em;max-width:none;text-shadow:0 2px 24px #0008}
+.tagline{margin:14px auto 0;max-width:40ch;font-size:clamp(17px,2vw,24px);font-weight:600;color:#ffd76a;text-shadow:0 2px 16px #000a;line-height:1.35}
+.cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}
+.hero .btn{display:inline-flex;align-items:center;min-height:50px;padding:0 26px;font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#fff;border:2px solid #fff;border-radius:0;background:#0000}
+.hero .btn:hover,.hero .btn:focus-visible{background:#fff;color:#06122a;outline:none}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid #1c151766;color:var(--ink)}
+.where{display:inline-flex;align-items:center;gap:10px;margin-top:26px;font-size:14px;color:#e6f2ff}
+.where i{width:8px;height:8px;border-radius:50%;background:#52f59a;box-shadow:0 0 10px #52f59a}
+@media(max-width:700px){.links{font-size:12.5px}.links a{padding:7px 9px}.hero{padding-top:150px}}
 </style>
 <nav>
   <div class="wrap">
     <a class="brand" href="#top"><i></i>Pradeep Kodam</a>
-    <div class="links"><a href="#work">Research</a><a href="#news">News</a><a href="#awards">Awards</a><a href="#talks">Talks</a><a href="#papers">Publications</a><a href="#me">About</a><a href="#contact">Contact</a></div>
+    <div class="links"><a class="on" href="#top">Home</a><a href="#vision">Research</a><a href="#work">Findings</a><a href="#news">News</a><a href="#awards">Awards</a><a href="#talks">Talks</a><a href="#papers">Publications</a><a href="#me">About</a><a href="#contact">Contact</a></div>
   </div>
 </nav>
 <header class="hero" id="top">
-  <canvas id="heroCv" aria-hidden="true"></canvas>
-  <div class="wrap" style="width:100%">
-    <p class="hi">Hi, I'm</p>
-    <h1>Pradeep Kodam</h1>
-    <p class="sub">I keep the power plants of brain cells running, and look for molecules that repair them.</p>
-    <div class="cta"><a class="btn solid" href="#work">See what I've found</a><a class="btn" href="#contact">Say hello</a></div>
-    <div class="where"><i></i>Joining the Hill Lab, CU Anschutz · Jan 2027</div>
+  <div class="bg" aria-hidden="true"></div><canvas id="heroCv" aria-hidden="true"></canvas>
+  <div>
+    <h1>Pradeep Kodam, PhD</h1>
+    <p class="tagline">Inter-organelle communication and mitochondrial dynamics in neurodegenerative disease</p>
+    <div class="cta"><a class="btn" href="#work">My research</a></div>
+    <div class="where"><i></i>Postdoctoral Fellow, Hill Lab, CU Anschutz · from Jan 2027</div>
   </div>
 </header>
 
 <style>
-.q{text-align:center}
-.q p{font-family:Fraunces,Georgia,serif;font-size:clamp(28px,4vw,48px);line-height:1.2;max-width:22ch;margin:0 auto;letter-spacing:-.01em;text-wrap:balance}
-.q em{font-style:normal;color:var(--mag)}
-.q small{display:block;margin-top:22px;color:var(--mute);font-size:16px}
+.intro .wrap{max-width:980px}
+.intro svg.ill{display:block;width:min(720px,100%);height:auto;margin:0 auto 34px}
+.intro p{font-size:clamp(17px,1.6vw,19px);line-height:1.7;color:#3e3336;margin:0 0 20px;font-weight:300}
+.intro p b{font-weight:600;color:var(--ink)}
+.intro p .lead{font-family:Fraunces,Georgia,serif;font-size:1.35em;font-weight:600;color:var(--ink)}
+.themes{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:clamp(40px,6vw,80px)}
+.themes h2{color:#2f6fd6;font-weight:500}
+.themes .lede{max-width:34ch}
+.tmap{width:100%;height:auto;display:block;overflow:visible}
+.tmap text{font-family:Inter,system-ui,sans-serif}
+.tmap .th{font-size:13px;font-weight:700;fill:#fff;text-anchor:middle}
+.tmap .hub{font-size:17px;font-weight:700;fill:#fff;text-anchor:middle}
+.tmap .sat{font-size:13.5px;font-weight:500;fill:#3e3336}
+.tmap .ring{font-size:13px;font-weight:700;letter-spacing:.18em;fill:#c8161d}
+.tmap a{cursor:pointer}.tmap a:hover circle,.tmap a:focus-visible circle{filter:brightness(1.08)}
+.puz a{cursor:pointer}.puz a:hover .pc,.puz a:focus-visible .pc{filter:brightness(1.06)}
+.puz text{font:700 23px Inter,system-ui,sans-serif;text-anchor:middle}
+@media(max-width:800px){.themes{grid-template-columns:1fr}}
 </style>
-<section class="band q">
+<section class="band intro" id="vision">
   <div class="wrap">
-    <p>Neurons never stop needing energy. In Alzheimer's and Huntington's disease, <em>their mitochondria give out first.</em></p>
-    <small>My question: what breaks, and can a small molecule fix it?</small>
+    <svg class="ill" viewBox="0 0 560 190" role="img" aria-label="Diagram: a peroxisome in contact with a mitochondrion, an ER tubule wrapping a mitochondrion where it is constricted for fission, and two mitochondria tethered for fusion">
+      <defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#675c5f"/></marker></defs>
+      <path d="M150 60C200 52 240 52 262 70s40 22 78 10" fill="none" stroke="#7fa7e6" stroke-width="9" stroke-linecap="round" opacity=".8"/>
+      <rect x="120" y="84" width="140" height="46" rx="23" fill="#f6c7c1" stroke="#c8161d" stroke-width="3"/>
+      <rect x="272" y="84" width="112" height="46" rx="23" fill="#f6c7c1" stroke="#c8161d" stroke-width="3"/>
+      <g stroke="#e08a1e" stroke-width="3" fill="none"><ellipse cx="266" cy="107" rx="5" ry="20"/><ellipse cx="258" cy="107" rx="5" ry="22"/><ellipse cx="274" cy="107" rx="5" ry="22"/></g>
+      <rect x="420" y="84" width="118" height="46" rx="23" fill="#f6c7c1" stroke="#c8161d" stroke-width="3"/>
+      <g stroke="#0f9a66" stroke-width="3" stroke-linecap="round"><path d="M386 96h32M386 107h32M386 118h32"/></g>
+      <circle cx="40" cy="107" r="26" fill="#d9f2e6" stroke="#0f9a66" stroke-width="3"/>
+      <path d="M68 107h48" stroke="#0f9a66" stroke-width="3" stroke-dasharray="4 4"/>
+      <g font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="600">
+        <text x="40" y="160" text-anchor="middle" fill="#0f7a52">Peroxisome</text><text x="92" y="88" text-anchor="middle" fill="#0f7a52">Contact</text>
+        <text x="300" y="30" text-anchor="middle" fill="#2a56c6">ER–mitochondria contact</text><path d="M300 36v14" stroke="#675c5f" stroke-width="1.4" marker-end="url(#ar)"/>
+        <text x="236" y="172" text-anchor="middle" fill="#b5650a">Fission</text><path d="M250 158L264 136" stroke="#675c5f" stroke-width="1.4" marker-end="url(#ar)"/>
+        <text x="452" y="172" text-anchor="middle" fill="#0f7a52">Fusion</text><path d="M436 158L406 136" stroke="#675c5f" stroke-width="1.4" marker-end="url(#ar)"/>
+        <text x="160" y="152" text-anchor="middle" fill="#c8161d" font-weight="500">Mitochondria</text>
+      </g>
+    </svg>
+    <p><span class="lead">Neurons</span> live or die by their mitochondria. In Alzheimer's, Huntington's and other <b>neurodegenerative diseases</b>, mitochondria lose the balance between <b>fission and fusion</b> and stop communicating properly with the organelles around them. I study how the machinery that divides and joins mitochondria <b>works together and with partner organelles</b>, and what goes wrong when neurons degenerate.</p>
+    <p>In my PhD I showed how <b>peroxisomes and mitochondria communicate</b> to keep mitochondrial dynamics and energy production intact, reviewed how <b>ER–mitochondria contact sites</b> and protein interaction networks control mitochondrial health, and found <b>C-5, a small molecule that restores mitochondrial fusion</b> in Huntington's disease models. Metabolism and multi-omics studies first pointed me to these questions. Next, in the Hill Lab at CU Anschutz, I will study the <b>structural basis of mitochondrial fission</b>: how the division machinery assembles and cuts.</p>
+    <div class="themes">
+      <div><h2>Research themes</h2><p class="lede">Drawn like the interaction networks I study: mitochondrial dynamics at the hub, four connected themes around it, all within neurodegenerative disease. Tap a theme to read the work behind it.</p></div>
+      <svg class="tmap" viewBox="0 0 680 580" role="img" aria-label="Research themes as an interaction network: mitochondrial dynamics at the centre, linked to fission and fusion, inter-organelle communication, small-molecule therapeutics and protein interactions, all inside neurodegenerative disease">
+        <line x1="234" y1="184" x2="446" y2="184" stroke="#b9b0a8" stroke-width="1.5" stroke-dasharray="3 5"/><line x1="446" y1="184" x2="446" y2="396" stroke="#b9b0a8" stroke-width="1.5" stroke-dasharray="3 5"/><line x1="446" y1="396" x2="234" y2="396" stroke="#b9b0a8" stroke-width="1.5" stroke-dasharray="3 5"/><line x1="234" y1="396" x2="234" y2="184" stroke="#b9b0a8" stroke-width="1.5" stroke-dasharray="3 5"/><line x1="340" y1="290" x2="234" y2="184" stroke="#e07a2e" stroke-width="3" opacity=".55"/><line x1="234" y1="184" x2="143" y2="195" stroke="#e07a2e" stroke-width="1.8" opacity=".5"/><line x1="234" y1="184" x2="169" y2="119" stroke="#e07a2e" stroke-width="1.8" opacity=".5"/><line x1="234" y1="184" x2="245" y2="93" stroke="#e07a2e" stroke-width="1.8" opacity=".5"/><line x1="340" y1="290" x2="446" y2="184" stroke="#2a9d8f" stroke-width="3" opacity=".55"/><line x1="446" y1="184" x2="435" y2="93" stroke="#2a9d8f" stroke-width="1.8" opacity=".5"/><line x1="446" y1="184" x2="511" y2="119" stroke="#2a9d8f" stroke-width="1.8" opacity=".5"/><line x1="446" y1="184" x2="537" y2="195" stroke="#2a9d8f" stroke-width="1.8" opacity=".5"/><line x1="340" y1="290" x2="446" y2="396" stroke="#9b5de5" stroke-width="3" opacity=".55"/><line x1="446" y1="396" x2="537" y2="385" stroke="#9b5de5" stroke-width="1.8" opacity=".5"/><line x1="446" y1="396" x2="511" y2="461" stroke="#9b5de5" stroke-width="1.8" opacity=".5"/><line x1="446" y1="396" x2="435" y2="487" stroke="#9b5de5" stroke-width="1.8" opacity=".5"/><line x1="340" y1="290" x2="234" y2="396" stroke="#d4a017" stroke-width="3" opacity=".55"/><line x1="234" y1="396" x2="245" y2="487" stroke="#d4a017" stroke-width="1.8" opacity=".5"/><line x1="234" y1="396" x2="169" y2="461" stroke="#d4a017" stroke-width="1.8" opacity=".5"/><line x1="234" y1="396" x2="143" y2="385" stroke="#d4a017" stroke-width="1.8" opacity=".5"/><circle cx="143" cy="195" r="9" fill="#fff" stroke="#e07a2e" stroke-width="3"/><circle cx="169" cy="119" r="9" fill="#fff" stroke="#e07a2e" stroke-width="3"/><circle cx="245" cy="93" r="9" fill="#fff" stroke="#e07a2e" stroke-width="3"/><a href="#story-c5"><circle cx="234" cy="184" r="62" fill="#e07a2e"/><text class="th" x="234" y="180"><tspan x="234" dy="0">Fission &amp;</tspan><tspan x="234" dy="17">fusion</tspan></text></a><circle cx="435" cy="93" r="9" fill="#fff" stroke="#2a9d8f" stroke-width="3"/><circle cx="511" cy="119" r="9" fill="#fff" stroke="#2a9d8f" stroke-width="3"/><circle cx="537" cy="195" r="9" fill="#fff" stroke="#2a9d8f" stroke-width="3"/><a href="#story-cross"><circle cx="446" cy="184" r="62" fill="#2a9d8f"/><text class="th" x="446" y="180"><tspan x="446" dy="0">Inter-organelle</tspan><tspan x="446" dy="17">communication</tspan></text></a><circle cx="537" cy="385" r="9" fill="#fff" stroke="#9b5de5" stroke-width="3"/><circle cx="511" cy="461" r="9" fill="#fff" stroke="#9b5de5" stroke-width="3"/><circle cx="435" cy="487" r="9" fill="#fff" stroke="#9b5de5" stroke-width="3"/><a href="#story-c5"><circle cx="446" cy="396" r="62" fill="#9b5de5"/><text class="th" x="446" y="393"><tspan x="446" dy="0">Small-molecule</tspan><tspan x="446" dy="17">therapeutics</tspan></text></a><circle cx="245" cy="487" r="9" fill="#fff" stroke="#d4a017" stroke-width="3"/><circle cx="169" cy="461" r="9" fill="#fff" stroke="#d4a017" stroke-width="3"/><circle cx="143" cy="385" r="9" fill="#fff" stroke="#d4a017" stroke-width="3"/><a href="#papers"><circle cx="234" cy="396" r="62" fill="#d4a017"/><text class="th" x="234" y="393"><tspan x="234" dy="0">Protein</tspan><tspan x="234" dy="17">interactions</tspan></text></a><a href="#vision"><circle cx="340" cy="290" r="66" fill="#c8161d"/><circle cx="340" cy="290" r="74" fill="none" stroke="#c8161d" stroke-width="2" opacity=".35"/><text class="hub" x="340" y="286"><tspan x="340">Mitochondrial</tspan><tspan x="340" dy="22">dynamics</tspan></text></a><text class="sat" x="128" y="199" text-anchor="end">Division</text><text class="sat" x="154" y="123" text-anchor="end">Fusion</text><text class="sat" x="230" y="97" text-anchor="end">Network shape</text><text class="sat" x="450" y="97" text-anchor="start">Peroxisome contact</text><text class="sat" x="526" y="123" text-anchor="start">ER contact</text><text class="sat" x="552" y="199" text-anchor="start">Signalling</text><text class="sat" x="552" y="389" text-anchor="start">Screening</text><text class="sat" x="526" y="465" text-anchor="start">Lead compounds</text><text class="sat" x="450" y="491" text-anchor="start">Rescue</text><text class="sat" x="230" y="491" text-anchor="end">Interaction networks</text><text class="sat" x="154" y="465" text-anchor="end">Structure</text><text class="sat" x="128" y="389" text-anchor="end">Assembly</text><circle cx="340" cy="290" r="272" fill="none" stroke="#c8161d" stroke-width="2" stroke-dasharray="6 7" opacity=".55"/><path id="ringp" d="M 68 290 A 272 272 0 0 1 612 290" fill="none"/><text class="ring" dy="-8"><textPath href="#ringp" startOffset="50%" text-anchor="middle">NEURODEGENERATIVE DISEASE</textPath></text>
+      </svg>
+    </div>
   </div>
 </section>
 
@@ -94,8 +132,8 @@ nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:
 .art svg{width:100%;height:100%;display:block}
 .num{font-size:14px;color:var(--grn);font-weight:600}
 .story h3{font-size:clamp(30px,3.6vw,44px);margin-top:10px}
-.story p{color:#d9d0e0;margin:16px 0 0;max-width:42ch;font-size:18px}
-.paper{display:inline-flex;gap:8px;align-items:center;margin-top:22px;font-weight:600;font-size:15px;text-decoration:none;color:var(--mag);border-bottom:1.5px solid #ff3d8b66;padding-bottom:2px}
+.story p{color:#3e3336;margin:16px 0 0;max-width:42ch;font-size:18px}
+.paper{display:inline-flex;gap:8px;align-items:center;margin-top:22px;font-weight:600;font-size:15px;text-decoration:none;color:var(--mag);border-bottom:1.5px solid #ff2e2466;padding-bottom:2px}
 .paper:hover,.paper:focus-visible{border-color:var(--mag);outline:none}
 @media(max-width:800px){.story{grid-template-columns:1fr}.story.flip .art{order:0}}
 @keyframes pulse{50%{opacity:.45}}
@@ -104,12 +142,12 @@ nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:
 <section class="band" id="work">
   <div class="wrap">
     <h2>What I've found</h2>
-    <p class="lede">Three discoveries from my PhD, each a step from disease to treatment.</p>
+    <p class="lede">Three discoveries from my PhD on mitochondria in neurodegenerative disease.</p>
 
-    <article class="story">
+    <article id="story-c5" class="story">
       <div class="art">
         <svg viewBox="0 0 400 300" role="img" aria-label="Broken mitochondria on the left become a joined network on the right after the compound C-5">
-          <g stroke="#ff3d8b" stroke-width="9" stroke-linecap="round" fill="none" style="filter:drop-shadow(0 0 6px #ff3d8b)">
+          <g stroke="#ff2e24" stroke-width="9" stroke-linecap="round" fill="none" style="filter:drop-shadow(0 0 6px #ff2e24)">
             <path d="M40 80l18-6"/><path d="M80 110l12 10"/><path d="M45 150l20 2"/><path d="M95 175l6-16"/><path d="M50 215l16 8"/><path d="M100 230l18-4"/><path d="M120 95l4 14"/><path d="M130 140l-14 8"/>
             <path d="M260 70c30 20 40 50 30 80s10 60 50 70"/><path d="M250 140c40-10 60 0 80-30s40-30 50-20"/><path d="M240 210c30-10 50 10 60 30"/><path d="M290 150c-10 30 0 50-20 70"/>
           </g>
@@ -122,23 +160,23 @@ nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:
       <div>
         <span class="num">01 · Huntington's disease</span>
         <h3>A molecule that mends mitochondria</h3>
-        <p>I discovered C-5, a small molecule that rejoins broken mitochondria and protects cells from toxic huntingtin. It is now patent-filed.</p>
+        <p>I discovered C-5, a small molecule that rejoins broken mitochondria and protects cells in Huntington's disease models. It is now patent-filed.</p>
         <a class="paper" href="https://doi.org/10.1039/D5MD00345H">RSC Medicinal Chemistry, 2025 →</a>
       </div>
     </article>
 
-    <article class="story flip">
+    <article id="story-cross" class="story flip">
       <div class="art">
-        <svg viewBox="0 0 400 300" role="img" aria-label="A peroxisome connected to a mitochondrion through PEX11 beta, controlled by YY1">
-          <ellipse cx="250" cy="160" rx="120" ry="68" fill="#2b1027" stroke="#ff3d8b" stroke-width="5" style="filter:drop-shadow(0 0 8px #ff3d8b)"/>
-          <g stroke="#ff3d8b" stroke-width="4" fill="none" opacity=".8"><path d="M180 120v80M215 108v104M250 104v112M285 108v104M320 120v80"/></g>
+        <svg viewBox="0 0 400 300" role="img" aria-label="A peroxisome in contact with a mitochondrion, with a gene-regulation signal from the nucleus">
+          <ellipse cx="250" cy="160" rx="120" ry="68" fill="#2b0f0c" stroke="#ff2e24" stroke-width="5" style="filter:drop-shadow(0 0 8px #ff2e24)"/>
+          <g stroke="#ff2e24" stroke-width="4" fill="none" opacity=".8"><path d="M180 120v80M215 108v104M250 104v112M285 108v104M320 120v80"/></g>
           <circle cx="95" cy="120" r="40" fill="#52f59a26" stroke="#52f59a" stroke-width="4" style="filter:drop-shadow(0 0 8px #52f59a)"/>
           <g class="glow" stroke="#f3eef7" stroke-width="2" stroke-dasharray="4 6"><path d="M132 132l70 10"/><path d="M128 150l64 26"/></g>
           <circle cx="80" cy="235" r="24" fill="#5b84ff33" stroke="#5b84ff" stroke-width="3"/>
           <path d="M98 220l60-42" stroke="#5b84ff" stroke-width="2.5" stroke-linecap="round"/>
-          <text x="95" y="125" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#52f59a">PEX11β</text>
-          <text x="80" y="240" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#9fb6ff">YY1</text>
-          <text x="250" y="258" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#b3a9be">Complex II</text>
+          <text x="95" y="125" text-anchor="middle" font-family="Inter,sans-serif" font-size="11" font-weight="600" fill="#52f59a">Peroxisome</text>
+          <text x="80" y="240" text-anchor="middle" font-family="Inter,sans-serif" font-size="9.5" font-weight="600" fill="#9fb6ff">Nucleus</text>
+          <text x="250" y="258" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" fill="#b3a9be">Mitochondrion</text>
         </svg>
       </div>
       <div>
@@ -149,7 +187,7 @@ nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:
       </div>
     </article>
 
-    <article class="story">
+    <article id="story-omics" class="story">
       <div class="art">
         <svg viewBox="0 0 400 300" role="img" aria-label="A network of genes with one highlighted hub">
           <g stroke="#5b84ff" stroke-width="1.5" opacity=".6" id="edges"></g>
@@ -166,54 +204,7 @@ nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:
   </div>
 </section>
 
-<style>
-.ex{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:34px}
-.ex svg{width:100%;height:auto;display:block}
-.ex .part{transition:opacity .3s,filter .3s;cursor:pointer}
-.ex.focus .part{opacity:.28}
-.ex.focus .part.on{opacity:1;filter:drop-shadow(0 0 10px #ffffffaa)}
-.tabs{display:flex;flex-wrap:wrap;gap:8px}
-.tabs button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.tabs button:focus-visible{outline:3px solid var(--grn);outline-offset:2px}
-.info{margin-top:20px;border-left:3px solid var(--mag);padding:4px 0 4px 20px;min-height:150px}
-.info h3{font-size:28px}
-.info p{color:#d9d0e0;margin:10px 0 0}
-@media(max-width:800px){.ex{grid-template-columns:1fr}}
-</style>
-<section class="band" id="inside">
-  <div class="wrap">
-    <h2>Take a look inside</h2>
-    <p class="lede">Tap a part of the mitochondrion to see what it does.</p>
-    <div class="ex" id="ex">
-      <svg viewBox="0 0 640 380" role="img" aria-label="Interactive diagram of a mitochondrion">
-        <defs>
-          <clipPath id="cI"><ellipse cx="320" cy="190" rx="246" ry="118"/></clipPath>
-          <radialGradient id="gM" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#3a1630"/><stop offset="1" stop-color="#1a0b18"/></radialGradient>
-          <g id="fin"><rect x="-13" y="0" width="26" height="150" rx="13" fill="#2a0f22" stroke="#ff3d8b" stroke-width="3"/></g>
-        </defs>
-        <g class="part" data-p="outer"><ellipse cx="320" cy="190" rx="272" ry="142" fill="#2b1027" stroke="#ff7fb1" stroke-width="5"/></g>
-        <g class="part" data-p="matrix"><ellipse cx="320" cy="190" rx="246" ry="118" fill="url(#gM)"/></g>
-        <g class="part" data-p="inner" clip-path="url(#cI)">
-          <ellipse cx="320" cy="190" rx="246" ry="118" fill="none" stroke="#ff3d8b" stroke-width="6"/>
-          <use href="#fin" x="128" y="57"/><use href="#fin" x="224" y="57"/><use href="#fin" x="320" y="57"/><use href="#fin" x="416" y="57"/><use href="#fin" x="512" y="57"/>
-          <use href="#fin" x="176" y="175"/><use href="#fin" x="272" y="175"/><use href="#fin" x="368" y="175"/><use href="#fin" x="464" y="175"/>
-        </g>
-        <g class="part" data-p="dna" fill="none" stroke="#5b84ff" stroke-width="4">
-          <circle cx="250" cy="250" r="14"/><circle cx="398" cy="130" r="12"/><circle cx="470" cy="250" r="11"/><circle cx="150" cy="150" r="10"/>
-        </g>
-        <g class="part" data-p="ros" fill="#52f59a">
-          <circle cx="128" cy="210" r="7"/><circle cx="224" cy="210" r="7"/><circle cx="320" cy="210" r="7"/><circle cx="416" cy="210" r="7"/><circle cx="512" cy="210" r="7"/>
-          <circle cx="176" cy="172" r="7"/><circle cx="272" cy="172" r="7"/><circle cx="368" cy="172" r="7"/><circle cx="464" cy="172" r="7"/>
-        </g>
-      </svg>
-      <div>
-        <div class="tabs" id="tabs"></div>
-        <div class="info" id="info" aria-live="polite"></div>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <style>
 #news{background:var(--bg2)}
@@ -222,12 +213,12 @@ nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:
 .arrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
 .arrows button:hover,.arrows button:focus-visible{border-color:var(--ink);outline:none}
 .feed{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 14px;margin-top:30px;scrollbar-width:thin}
-.feed article{flex:0 0 min(80vw,300px);scroll-snap-align:start;border:1px solid var(--line);border-radius:20px;padding:24px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
+.feed article{flex:0 0 min(80vw,300px);scroll-snap-align:start;border:1px solid var(--line);border-radius:20px;padding:24px;background:#fff;display:flex;flex-direction:column;gap:10px}
 .feed time{font-size:14px;color:var(--mute)}
 .feed .tag{align-self:flex-start;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px}
 .feed h3{font-size:22px;line-height:1.15}
 .feed p{margin:0;color:var(--mute);font-size:15px}
-.t1{background:#ff3d8b22;color:#ff8ab8}.t2{background:#52f59a1f;color:var(--grn)}.t3{background:#5b84ff26;color:#9fb6ff}
+.t1{background:#c8161d14;color:var(--mag)}.t2{background:#0f7a521a;color:var(--grn)}.t3{background:#2a56c61a;color:var(--blu)}
 </style>
 <section class="band" id="news">
   <div class="wrap">
@@ -238,7 +229,7 @@ nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:
 
 <style>
 .medals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
-.medal{position:relative;border-radius:22px;padding:28px 24px;background:radial-gradient(circle at 85% 0%,#ff3d8b33,transparent 60%),var(--bg2);border:1px solid var(--line);overflow:hidden}
+.medal{position:relative;border-radius:22px;padding:28px 24px;background:radial-gradient(circle at 85% 0%,#ff2e2433,transparent 60%),var(--bg2);border:1px solid var(--line);overflow:hidden}
 .medal:nth-child(2){background:radial-gradient(circle at 85% 0%,#52f59a2e,transparent 60%),var(--bg2)}
 .medal:nth-child(3){background:radial-gradient(circle at 85% 0%,#5b84ff38,transparent 60%),var(--bg2)}
 .medal b{display:block;font-family:Fraunces,Georgia,serif;font-size:clamp(38px,4.6vw,56px);line-height:1;color:var(--ink)}
@@ -265,14 +256,14 @@ nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:
 <style>
 #talks{background:var(--bg2)}
 .stage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:34px}
-.talk{border:1px solid var(--line);border-radius:20px;padding:22px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
-.talk .role{align-self:flex-start;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:#ff3d8b22;color:#ff8ab8}
+.talk{border:1px solid var(--line);border-radius:20px;padding:22px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.talk .role{align-self:flex-start;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:#c8161d14;color:var(--mag)}
 .talk h3{font-size:20px;line-height:1.2}
 .talk p{margin:0;color:var(--mute);font-size:14.5px}
 .talk time{margin-top:auto;font-size:14px;color:var(--grn)}
 .sub2{font-family:Fraunces,Georgia,serif;font-size:24px;margin:44px 0 14px}
 .cloud{display:flex;flex-wrap:wrap;gap:8px}
-.cloud span{font-size:14.5px;padding:8px 14px;border-radius:999px;background:#ffffff0d;border:1px solid var(--line)}
+.cloud span{font-size:14.5px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid var(--line)}
 .cloud span small{color:var(--mute);font-size:13px;margin-left:6px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
 @media(max-width:1000px){.stage{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -301,7 +292,7 @@ nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:
 .plist a,.plist strong{display:block;font-weight:600;text-decoration:none;line-height:1.4}
 .plist a:hover,.plist a:focus-visible{color:var(--mag);outline:none}
 .plist small{display:block;margin-top:4px;color:var(--mute);font-size:14.5px}
-.plist em{font-style:normal;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:#ff3d8b22;color:#ff8ab8;margin-left:6px;white-space:nowrap}
+.plist em{font-style:normal;font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:#c8161d14;color:var(--mag);margin-left:6px;white-space:nowrap}
 .patent{border-radius:22px;padding:26px;border:1px solid #52f59a55;background:radial-gradient(circle at 100% 0%,#52f59a26,transparent 60%),var(--bg2)}
 .patent b{font-size:13px;color:var(--grn);font-weight:600}
 .patent h3{font-size:24px;margin:8px 0}
@@ -314,7 +305,7 @@ nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:
     <h2>Publications</h2>
     <div class="pubs">
       <div><ul class="plist" id="plist"></ul><p class="note"># equal first authors</p></div>
-      <div class="patent"><b>Patent application filed</b><h3>C-5 series</h3><p>Small molecules that restore mitochondria and block mutant huntingtin aggregation.</p></div>
+      <div class="patent"><b>Patent application filed</b><h3>C-5 series</h3><p>Small molecules that restore mitochondrial health in Huntington's disease models.</p></div>
     </div>
   </div>
 </section>
@@ -337,11 +328,15 @@ nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:
 
 <style>
 .me .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,90px);align-items:center}
-.photo{aspect-ratio:4/5;border-radius:28px;background:radial-gradient(circle at 50% 38%,#ff3d8b55,#5b84ff33 45%,#120f19 75%);display:grid;place-items:center;border:1px solid var(--line);position:relative}
+.photo{aspect-ratio:4/5;border-radius:28px;background:radial-gradient(circle at 50% 38%,#ff2e2455,#5b84ff33 45%,#120f19 75%);display:grid;place-items:center;border:1px solid var(--line);position:relative}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;border-radius:inherit;z-index:1}
 .photo span{font-family:Fraunces,Georgia,serif;font-size:clamp(70px,10vw,120px);color:#ffffffcc}
 .photo small{position:absolute;bottom:16px;font-size:13px;color:var(--mute)}
-.me p.body{color:#d9d0e0;font-size:18px;max-width:46ch;margin:18px 0 0}
+.me p.body{color:#3e3336;font-size:18px;max-width:46ch;margin:18px 0 0}
+.flight{display:flex;align-items:center;gap:18px;margin:26px 0 0;padding:14px;border-radius:18px;background:#000;border:1px solid var(--line);max-width:460px}
+.flight img{width:150px;flex:none;mix-blend-mode:screen}
+.flight figcaption{font-size:14.5px;color:#cfc6c8}
+.flight b{display:block;color:#fff;font-family:Fraunces,Georgia,serif;font-size:19px;font-weight:600;margin-bottom:4px}
 .bits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
 .bits div{border-top:2px solid var(--mag);padding-top:12px;font-size:15px;color:var(--mute)}
 .bits b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
@@ -354,6 +349,7 @@ nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:
     <div>
       <h2>Beyond the bench</h2>
       <p class="body">I trained in biosciences at SSSIHL, then joined BITS Pilani in 2020 as one of the first PhD students of the new Maity Lab, helping build it from scratch during the pandemic. I've also worked in industry, building exosome assays at BioVaram. Next stop: Colorado.</p>
+      <figure class="flight"><img src="bird.png" alt="MitoTracker-stained mitochondria in the shape of a bird in flight"><figcaption><b>Mitochondria taking flight</b>MitoTracker staining in the shape of a bird.</figcaption></figure>
       <div class="bits">
         <div><b>Mentor</b>Taught and guided students at BITS Pilani for six years.</div>
         <div><b>Musician</b>Played clarinet in the SSSIHL brass band.</div>
@@ -365,11 +361,13 @@ nav .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:
 
 <style>
 .contact{position:relative;isolation:isolate;text-align:center}
-.contact canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.55}
-.contact::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,#08070ccc 30%,#08070c44 80%)}
+.contact canvas{display:none}
+.contact{background:#06122a url(banner.jpg) center/cover no-repeat;color:#fff}
+.contact::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,#06122acc 30%,#06122a66 80%)}
 .contact h2{font-size:clamp(40px,6vw,72px)}
-.contact .lede{margin-inline:auto;color:#ddd3e4}
-.mail{display:inline-block;margin-top:30px;font-family:Fraunces,Georgia,serif;font-size:clamp(22px,3.4vw,38px);text-decoration:none;border-bottom:2px solid var(--mag);overflow-wrap:anywhere}
+.contact .lede{margin-inline:auto;color:#d8e4f2}
+.contact .btn{color:#fff;border-color:#ffffffb0}
+.mail{display:inline-block;margin-top:30px;font-family:Fraunces,Georgia,serif;font-size:clamp(22px,3.4vw,38px);text-decoration:none;border-bottom:2px solid #ffd76a;overflow-wrap:anywhere}
 .mail:hover,.mail:focus-visible{color:var(--mag);outline:none}
 footer{padding:22px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
@@ -395,25 +393,28 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
     const d=Math.min(devicePixelRatio||1,2);cv.width=W*d;cv.height=H*d;
     const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);
     let s=seed;const r=()=>(s=s*16807%2147483647)/2147483647;
-    g.fillStyle='#000';g.fillRect(0,0,W,H);
-    const cx=W*(W<700?.5:.7),cy=H*(W<700?.3:.48),R=Math.min(W,H)*.15;
-    const nuc=g.createRadialGradient(cx,cy,R*.1,cx,cy,R);nuc.addColorStop(0,'#5b84ffcc');nuc.addColorStop(.8,'#3a5bd855');nuc.addColorStop(1,'#3a5bd800');
-    g.fillStyle=nuc;g.beginPath();g.ellipse(cx,cy,R*1.15,R,.3,0,7);g.fill();
-    const n=Math.round(W*H/2600);
-    g.lineCap='round';g.shadowColor='#ff3d8b';g.shadowBlur=10;
+    g.fillStyle='#000';g.fillRect(0,0,W,H);g.lineCap='round';g.lineJoin='round';
+    const n=Math.round(W*H/58000), x0=W<700?0:W*.38, sc=Math.max(.7,Math.min(1.2,W/1300));
     for(let i=0;i<n;i++){
-      const a=r()*6.283,dist=R*1.25+Math.pow(r(),.8)*Math.max(W,H)*.55;
-      let x=cx+Math.cos(a)*dist,y=cy+Math.sin(a)*dist*.8,h=a+1.57+(r()-.5);
-      g.strokeStyle=`hsla(${330+r()*20},100%,${55+r()*20}%,${.55+r()*.45})`;g.lineWidth=2.5+r()*2.5;
-      g.beginPath();g.moveTo(x,y);const k=18*(.5+r());
-      for(let j=0;j<k;j++){h+=(r()-.5)*.7;x+=Math.cos(h)*7;y+=Math.sin(h)*7;g.lineTo(x,y)}g.stroke();
+      let x=x0+r()*(W-x0+80),y=r()*H,a=r()*6.283;const pts=[[x,y]];
+      for(let j=0;j<24;j++){a+=(r()-.5)*.55;x+=Math.cos(a)*16*sc;y+=Math.sin(a)*16*sc;pts.push([x,y])}
+      const cut=5+Math.floor(r()*14),split=r()<.55;
+      const segs=split?[[0,cut-1],[cut+1,pts.length-1]]:[[0,pts.length-1]];
+      for(const [a0,a1] of segs){
+        g.beginPath();g.moveTo(...pts[a0]);for(let k=a0+1;k<=a1;k++)g.lineTo(...pts[k]);
+        g.shadowColor='#ff1a1a';g.shadowBlur=16;g.strokeStyle='#c8101a';g.lineWidth=13*sc;g.stroke();
+        g.shadowBlur=0;g.strokeStyle='#ff3b2f';g.lineWidth=5*sc;g.stroke();
+        g.strokeStyle='#ff9a8a';g.lineWidth=1.4*sc;g.globalAlpha=.55;g.stroke();g.globalAlpha=1;
+      }
+      const [cx,cy]=pts[cut],[px,py]=pts[cut-1],ang=Math.atan2(cy-py,cx-px);
+      g.save();g.translate(cx,cy);g.rotate(ang);g.shadowColor='#52f59a';g.shadowBlur=14;g.strokeStyle='#52f59a';g.lineWidth=2.6*sc;
+      for(let k=-2;k<=2;k++){g.beginPath();g.ellipse(k*4.5*sc,0,3.2*sc,(split?9:11)*sc,0,0,7);g.stroke()}
+      g.restore();
     }
-    g.shadowColor='#52f59a';g.fillStyle='#52f59a';
-    for(let i=0;i<18;i++){const a=r()*6.283,dd=R*1.3+r()*R*2.2;g.beginPath();g.arc(cx+Math.cos(a)*dd,cy+Math.sin(a)*dd*.8,2+r()*4,0,7);g.fill()}
     g.shadowBlur=0;
   }
   const hero=document.getElementById('heroCv'),foot=document.getElementById('footCv');
-  const roCv=new ResizeObserver(()=>{paint(hero,20251);paint(foot,777)});roCv.observe(hero);roCv.observe(foot);
+  
 
   /* gene network art */
   let s=42;const r=()=>(s=s*16807%2147483647)/2147483647;
@@ -421,32 +422,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   const hub={x:200,y:150};
   let e='';pts.forEach((p,i)=>{if(i%2===0)e+=`<path d="M${hub.x} ${hub.y}L${p.x.toFixed(0)} ${p.y.toFixed(0)}"/>`;const q=pts[(i+3)%pts.length];e+=`<path d="M${p.x.toFixed(0)} ${p.y.toFixed(0)}L${q.x.toFixed(0)} ${q.y.toFixed(0)}" opacity=".5"/>`});
   document.getElementById('edges').innerHTML=e;
-  document.getElementById('nodes').innerHTML=pts.map((p,i)=>`<circle cx="${p.x.toFixed(0)}" cy="${p.y.toFixed(0)}" r="${4+(i%4)*2}" fill="${i%5===0?'#ff3d8b':'#5b84ff'}" opacity=".9"/>`).join('')+
+  document.getElementById('nodes').innerHTML=pts.map((p,i)=>`<circle cx="${p.x.toFixed(0)}" cy="${p.y.toFixed(0)}" r="${4+(i%4)*2}" fill="${i%5===0?'#ff2e24':'#5b84ff'}" opacity=".9"/>`).join('')+
     `<g class="glow"><circle cx="200" cy="150" r="30" fill="#52f59a22" stroke="#52f59a" stroke-width="2.5" style="filter:drop-shadow(0 0 8px #52f59a)"/></g><text x="200" y="155" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#52f59a">Vit B</text>`;
 
-  /* explorer */
-  const parts=[
-    {p:'outer',n:'Outer membrane',d:'The skin of the mitochondrion. Proteins here let mitochondria join and split, which my compound C-5 helps rebalance.'},
-    {p:'inner',n:'Inner membrane',d:'Folded into cristae that hold the energy machinery, including Complex II, which I study.'},
-    {p:'ros',n:'Energy and ROS',d:'Here the cell makes its fuel. Damaged mitochondria leak reactive oxygen species instead.'},
-    {p:'matrix',n:'Matrix',d:'The inner space where fuel is broken down. Cells build new mitochondria when signals like PGC1α call for them.'},
-    {p:'dna',n:'Mitochondrial DNA',d:'Mitochondria carry their own small genome, a trace of their bacterial past.'}
-  ];
-  const ex=document.getElementById('ex'),tabs=document.getElementById('tabs'),info=document.getElementById('info');
-  tabs.innerHTML=parts.map(x=>`<button type="button" data-p="${x.p}" aria-pressed="false">${esc(x.n)}</button>`).join('');
-  function show(p){const x=parts.find(q=>q.p===p);
-    tabs.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));
-    ex.classList.add('focus');ex.querySelectorAll('.part').forEach(g=>g.classList.toggle('on',g.dataset.p===p));
-    info.innerHTML=`<h3>${esc(x.n)}</h3><p>${esc(x.d)}</p>`;}
-  tabs.addEventListener('click',e2=>{const b=e2.target.closest('button');if(b)show(b.dataset.p)});
-  ex.querySelectorAll('.part').forEach(g=>g.addEventListener('click',()=>show(g.dataset.p)));
-  show('outer');
 
   /* news */
   const news=[
     {d:'Jan 2027',t:'t2',k:'New role',h:'Starting as a Postdoctoral Fellow in the Hill Lab at CU Anschutz',p:'Studying how mitochondrial complexes are organised in health and disease.'},
     {d:'Nov 2026',t:'t3',k:'Conference',h:'Recent Advances in Drug Discovery and Development',p:'At the FABA meeting I met drug-discovery leaders, including Pfizer’s head of preclinical and translational sciences, who gave advice on my postdoc plans.'},
-    {d:'2026',t:'t1',k:'Paper',h:'Our PEX11β paper is out in Cell Communication and Signaling',p:'The Maity Lab’s first major paper, accepted after nearly a year of peer review.'},
+    {d:'2026',t:'t1',k:'Paper',h:'Our peroxisome–mitochondria paper is out in Cell Communication and Signaling',p:'The Maity Lab’s first major paper, accepted after nearly a year of peer review.'},
     {d:'2026',t:'t3',k:'Milestone',h:'Defended my PhD at BITS Pilani',p:'Viva-voce completed under the guidance of Prof. Shuvadeep Maity.'},
     {d:'2026',t:'t3',k:'Industry',h:'Built exosome screening assays at BioVaram, Hyderabad',p:'Peptide–EV screening with nano-flow cytometry and NTA.'},
     {d:'Aug 2025',t:'t2',k:'Talk',h:'Synapsis and Travel Grant Talks at BITS Pilani',p:'Shared my Japan experience and research with the department.'},
@@ -499,15 +483,40 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 
   /* toolkit */
   const kit=[
-    {t:'Mitochondrial biology',c:'#ff3d8b',k:['Fusion and fission','Morphology analysis','OXPHOS assays','MitoSOX ROS','Organelle crosstalk']},
+    {t:'Mitochondrial biology',c:'#ff2e24',k:['Fusion and fission','Morphology analysis','OXPHOS assays','MitoSOX ROS','Organelle crosstalk']},
     {t:'Cells and molecules',c:'#52f59a',k:['Neuronal cell culture','Cloning','qRT-PCR','ChIP-qPCR','Western blot','Confocal imaging','Flow cytometry']},
     {t:'Animal and yeast models',c:'#5b84ff',k:['HD and AD mouse models','Morris water maze','Rotarod','Passive avoidance','Yeast genetics','Lifespan assays']},
-    {t:'Drug discovery',c:'#ff3d8b',k:['Small-molecule screening','AutoDock Vina','Schrödinger Glide','MD simulations']},
+    {t:'Drug discovery',c:'#ff2e24',k:['Small-molecule screening','AutoDock Vina','Schrödinger Glide','MD simulations']},
     {t:'Biophysics',c:'#52f59a',k:['Protein purification','Aggregation assays','Circular dichroism','Fluorescence spectroscopy','DLS']},
     {t:'Omics and exosomes',c:'#5b84ff',k:['Multi-omics integration','R / GEO2R','Cytoscape','Exosome isolation','NTA','Nano-flow cytometry']}
   ];
   document.getElementById('kitg').innerHTML=kit.map(g=>`<div><h3><i style="background:${g.c};box-shadow:0 0 10px ${g.c}"></i>${esc(g.t)}</h3><div class="cloud">${g.k.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
 
+
+  /* moving protein network in the banner */
+  {const NET={"n":[[359.3,646.8,25.5,"#ff9640"],[515.8,670.4,21.0,"#ff9640"],[344.6,521.3,10.5,"#ff9640"],[278.3,656.1,9.0,"#ff9640"],[637.6,667.1,7.5,"#ff9640"],[630.9,758.4,7.5,"#ff9640"],[355.2,827.8,9.0,"#ff9640"],[422.6,708.5,12.0,"#ff9640"],[455.8,606.9,9.0,"#ff9640"],[308.8,854.2,7.5,"#ff9640"],[577.3,820.9,9.0,"#ff9640"],[468.5,751.7,10.5,"#ff9640"],[269.3,809.7,7.5,"#ff9640"],[243.5,755.3,7.5,"#ff9640"],[428.4,792.2,10.5,"#ff9640"],[544.0,890.0,7.5,"#ff9640"],[261.2,477.0,21.0,"#28bec8"],[380.7,308.2,10.5,"#28bec8"],[169.1,549.8,7.5,"#28bec8"],[146.8,624.6,7.5,"#28bec8"],[70.0,194.8,7.5,"#28bec8"],[225.3,110.0,9.0,"#28bec8"],[113.9,536.7,7.5,"#28bec8"],[187.8,280.5,10.5,"#28bec8"],[285.8,273.7,10.5,"#28bec8"],[126.4,449.2,7.5,"#28bec8"],[164.1,390.9,7.5,"#28bec8"],[241.6,341.7,7.5,"#28bec8"],[444.7,468.9,13.5,"#c86edc"],[544.5,469.4,15.0,"#c86edc"],[400.3,390.6,12.0,"#c86edc"],[479.4,283.8,10.5,"#c86edc"],[690.0,160.0,7.5,"#c86edc"],[597.2,285.5,10.5,"#c86edc"],[457.1,384.7,7.5,"#c86edc"],[655.8,391.9,7.5,"#c86edc"],[510.7,524.7,7.5,"#c86edc"],[677.7,487.1,7.5,"#c86edc"],[2216.6,651.0,18.0,"#ff9640"],[2117.9,686.1,22.5,"#ff9640"],[2070.2,561.6,13.5,"#ff9640"],[2156.1,725.9,10.5,"#ff9640"],[2216.3,910.0,9.0,"#ff9640"],[2101.1,805.2,10.5,"#ff9640"],[2156.7,668.5,10.5,"#ff9640"],[2247.8,711.5,10.5,"#ff9640"],[2340.0,767.4,7.5,"#ff9640"],[2027.4,903.2,7.5,"#ff9640"],[2207.8,711.1,9.0,"#ff9640"],[2156.7,803.5,10.5,"#ff9640"],[2065.6,732.5,10.5,"#ff9640"],[2208.5,796.3,10.5,"#ff9640"],[2061.5,637.6,9.0,"#ff9640"],[2156.8,894.3,10.5,"#ff9640"],[2072.0,795.7,10.5,"#ff9640"],[2326.1,658.8,7.5,"#ff9640"],[1951.7,536.4,18.0,"#28bec8"],[2010.2,506.4,10.5,"#28bec8"],[1945.2,406.3,9.0,"#28bec8"],[1823.8,679.5,10.5,"#28bec8"],[1913.3,640.1,10.5,"#28bec8"],[1890.7,597.4,10.5,"#28bec8"],[1842.4,580.3,12.0,"#28bec8"],[1660.0,667.1,7.5,"#28bec8"],[1759.4,525.1,9.0,"#28bec8"],[1764.3,418.6,7.5,"#28bec8"],[1748.1,630.8,9.0,"#28bec8"],[1848.8,484.9,10.5,"#28bec8"],[1896.0,491.6,7.5,"#28bec8"],[2003.6,305.0,19.5,"#c86edc"],[2111.6,344.0,16.5,"#c86edc"],[1990.8,392.1,9.0,"#c86edc"],[1980.4,193.4,12.0,"#c86edc"],[1952.0,90.0,7.5,"#c86edc"],[2097.1,256.8,12.0,"#c86edc"],[2052.3,186.1,12.0,"#c86edc"],[2066.3,301.5,9.0,"#c86edc"],[2044.2,257.9,12.0,"#c86edc"],[2158.4,221.3,9.0,"#c86edc"],[1918.8,244.5,7.5,"#c86edc"],[2145.4,461.3,19.5,"#ffc850"],[2213.4,549.1,12.0,"#ffc850"],[2184.6,354.5,13.5,"#ffc850"],[2187.3,416.6,10.5,"#ffc850"],[2257.9,471.6,12.0,"#ffc850"],[2232.2,395.9,10.5,"#ffc850"],[2296.9,352.2,9.0,"#ffc850"],[2207.9,490.2,10.5,"#ffc850"],[2266.0,426.2,7.5,"#ffc850"],[1246.9,883.6,13.5,"#ff9640"],[1143.5,872.2,10.5,"#ff9640"],[1317.9,916.2,9.0,"#ff9640"],[1220.3,916.8,12.0,"#ff9640"],[1101.7,902.9,10.5,"#ff9640"],[1250.2,960.0,7.5,"#ff9640"],[1001.9,930.0,9.0,"#ff9640"],[1028.0,872.5,9.0,"#ff9640"],[900.0,949.9,7.5,"#ff9640"],[1377.4,869.4,10.5,"#28bec8"],[1209.5,841.6,12.0,"#28bec8"],[1257.5,770.0,9.0,"#28bec8"],[1394.0,826.6,9.0,"#28bec8"],[1286.2,809.1,12.0,"#28bec8"],[1500.0,881.3,7.5,"#28bec8"],[1185.9,801.1,10.5,"#28bec8"]],"e":[[0,2],[0,3],[0,6],[0,7],[0,8],[0,9],[0,11],[0,12],[0,13],[0,14],[0,1],[0,16],[0,28],[1,4],[1,7],[1,8],[1,10],[1,11],[1,14],[1,5],[1,15],[1,29],[2,3],[2,17],[6,7],[7,14],[10,11],[16,22],[16,23],[16,24],[16,25],[16,27],[16,18],[16,19],[16,26],[16,30],[17,24],[17,28],[20,23],[21,23],[21,24],[28,30],[28,31],[28,29],[29,30],[29,33],[29,37],[29,35],[30,31],[31,33],[32,33],[34,36],[38,41],[38,44],[38,45],[38,48],[38,51],[38,55],[38,39],[38,81],[39,40],[39,41],[39,43],[39,44],[39,45],[39,48],[39,49],[39,50],[39,52],[39,54],[40,52],[40,57],[40,56],[40,80],[41,50],[42,49],[42,53],[43,49],[43,53],[44,50],[45,46],[47,54],[51,53],[51,54],[56,57],[56,58],[56,60],[56,61],[56,62],[56,67],[56,68],[57,71],[58,69],[59,60],[59,61],[59,62],[60,61],[62,64],[62,66],[63,66],[64,67],[65,67],[69,71],[69,72],[69,74],[69,75],[69,76],[69,77],[69,79],[69,70],[70,74],[70,76],[70,77],[70,78],[70,80],[70,82],[72,73],[72,75],[72,77],[74,75],[74,77],[75,78],[80,81],[80,82],[80,83],[80,84],[80,85],[80,87],[80,88],[81,84],[81,87],[82,83],[82,85],[82,86],[83,87],[84,85],[84,86],[89,91],[89,92],[89,93],[89,99],[89,98],[90,92],[90,96],[90,99],[91,92],[92,94],[93,95],[93,96],[95,97],[98,101],[98,103],[99,102],[99,104],[100,102],[100,104],[101,102],[102,104]]};
+   const cv=document.getElementById('heroCv'),hb=document.getElementById('top'),g=cv.getContext('2d');
+   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+   const ph=NET.n.map((_,i)=>[Math.sin(i*12.9898)*43758%6.283,Math.cos(i*78.233)*12345%6.283]);
+   let W=0,H=0,sc=1,ox=0,oy=0,pulses=[],last=0;
+   const fit=()=>{const d=Math.min(devicePixelRatio||1,2);W=hb.clientWidth;H=hb.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);sc=Math.max(W/2400,H/1000);ox=(W-2400*sc)/2;oy=(H-1000*sc)/2};
+   const pos=(i,t)=>{const n=NET.n[i],a=ph[i],amp=16;return[ox+(n[0]+Math.sin(t*.8+a[0])*amp+Math.sin(t*.23+a[1])*amp*.6)*sc,oy+(n[1]+Math.cos(t*.7+a[1])*amp+Math.cos(t*.19+a[0])*amp*.6)*sc]};
+   function frame(ms){const t=ms/1000;g.clearRect(0,0,W,H);
+     g.lineWidth=Math.max(.6,1.4*sc);g.strokeStyle='rgba(225,235,255,.5)';g.beginPath();
+     for(const [a,b] of NET.e){const p=pos(a,t),q=pos(b,t);g.moveTo(p[0],p[1]);g.lineTo(q[0],q[1])}g.stroke();
+     if(!calm&&t-last>.1&&pulses.length<28){last=t;const e=NET.e[(Math.random()*NET.e.length)|0];pulses.push({e:Math.random()<.5?e:[e[1],e[0]],s:t,d:.9+Math.random()*.8})}
+     pulses=pulses.filter(p=>t-p.s<p.d);
+     for(const p of pulses){const k=(t-p.s)/p.d,[a,b]=p.e,P=pos(a,t),Q=pos(b,t),x=P[0]+(Q[0]-P[0])*k,y=P[1]+(Q[1]-P[1])*k;
+       const r=Math.max(2.6,6*sc);g.fillStyle='rgba(255,244,210,'+(1-Math.abs(k-.5)*1.4).toFixed(2)+')';g.shadowColor='#ffe7a8';g.shadowBlur=18;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+     g.shadowBlur=0;
+     NET.n.forEach((n,i)=>{const [x,y]=pos(i,t),r=n[2]*sc*(1+.18*Math.sin(t*1.6+ph[i][0]*3));g.shadowColor=n[3];g.shadowBlur=14*sc;g.fillStyle='#fff';g.beginPath();g.arc(x,y,r+2*sc,0,7);g.fill();g.shadowBlur=0;g.fillStyle=n[3];g.beginPath();g.arc(x,y,r,0,7);g.fill()});
+     if(!calm&&visible)requestAnimationFrame(frame)}
+   let visible=true;
+   new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!calm)requestAnimationFrame(frame)}).observe(hb);
+   const roNet=new ResizeObserver(()=>{fit();if(calm)frame(0)});roNet.observe(hb);fit();requestAnimationFrame(frame);}
+  {const nv=document.querySelector('nav'),hb=document.getElementById('top');const onS=()=>nv.classList.toggle('stuck',scrollY>hb.offsetHeight-70);addEventListener('scroll',onS,{passive:true});onS();
+   const secs=[...document.querySelectorAll('.links a')].map(a=>[a,document.querySelector(a.getAttribute('href'))]).filter(x=>x[1]);
+   addEventListener('scroll',()=>{let cur=secs[0][0];for(const [a,el] of secs){if(el.getBoundingClientRect().top<140)cur=a}secs.forEach(([a])=>a.classList.toggle('on',a===cur))},{passive:true})}
   document.getElementById('yr').textContent=new Date().getFullYear();
 }
 </script>
